@@ -206,10 +206,10 @@
   )
 )
 
-(define-public (add-supported-chain (chain-id uint) (name (string-ascii 32)) (bridge-fee uint) (min-amount uint))
+(define-public (add-supported-chain (target-chain-id uint) (name (string-ascii 32)) (bridge-fee uint) (min-amount uint))
   (begin
     (asserts! (is-eq tx-sender CONTRACT-OWNER) ERR-OWNER-ONLY)
-    (map-set supported-chains chain-id {name: name, bridge-fee: bridge-fee, min-amount: min-amount})
+    (map-set supported-chains target-chain-id {name: name, bridge-fee: bridge-fee, min-amount: min-amount})
     (ok true)
   )
 )
